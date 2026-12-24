@@ -1,0 +1,74 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apks:
+    name: Build research APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Build vulnerable debug APK and secure release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleVulnerableDebug assembleSecureRelease
+
+      - name: Collect installable APKs
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/vulnerable/debug/app-vulnerable-debug.apk dist/BankZaatar-Vulnerable.apk
+          cp app/build/outputs/apk/secure/release/app-secure-release.apk dist/BankZaatar-Secure.apk
+          sha256sum dist/*.apk > dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BankZaatar-APKs
+          path: dist
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub release for version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Bank Zaatar Research ${{ github.ref_name }}
+          make_latest: true
+          generate_release_notes: true
+          body: |
+            ## Bank Zaatar Research ${{ github.ref_name }}
+
+            إصداران بحثيان للدراسة الأمنية فقط:
+
+            - **BankZaatar-Vulnerable.apk** — `debuggable=true` و`allowBackup=true`: يخزّن اسم المستخدم وكلمة المرور نصًا صريحًا في SharedPreferences وملف JSON للجلسة. للاستخدام مع `adb shell run-as`.
+            - **BankZaatar-Secure.apk** — `debuggable=false` و`allowBackup=false`: لا يخزّن كلمة المرور، ويحمي الجلسة بـ AES-256-GCM عبر Android Keystore.
+
+            **تنبيه:** تطبيق محاكاة وهمي لأغراض البحث الأمني فقط. لا تستخدم بيانات شخصية أو مالية حقيقية. راجع `docs/EXPLOIT.md` لخطوات الفحص.
+          files: |
+            dist/BankZaatar-Vulnerable.apk
+            dist/BankZaatar-Secure.apk
+            dist/SHA256SUMS.txt

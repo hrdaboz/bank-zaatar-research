@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Original Zaatar mark: a slender thyme sprig held inside a quiet seal. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#E7CF96"
+        android:strokeWidth="1.55"
+        android:pathData="M54,23.5 a30.5,30.5 0 1,0 0,61 a30.5,30.5 0 1,0 0,-61" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#80D9B96A"
+        android:strokeWidth="0.8"
+        android:pathData="M54,28 a26,26 0 1,0 0,52 a26,26 0 1,0 0,-52" />
+
+    <!-- stem -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#D9B96A"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:pathData="M54,80 C52.4,68 52.2,55 54,43 C54.4,39.5 55,36.5 56,33.5" />
+
+    <!-- lower pair -->
+    <group android:translateX="54" android:translateY="67" android:rotation="51">
+        <path android:fillColor="#D9B96A" android:pathData="M0,1 C6,-3 8.5,-12 0,-20 C-8.5,-12 -6,-3 0,1 Z" />
+    </group>
+    <group android:translateX="54" android:translateY="67" android:rotation="-51">
+        <path android:fillColor="#F2DDA9" android:pathData="M0,1 C6,-3 8.5,-12 0,-20 C-8.5,-12 -6,-3 0,1 Z" />
+    </group>
+
+    <!-- middle pair -->
+    <group android:translateX="54" android:translateY="56" android:rotation="41">
+        <path android:fillColor="#F2DDA9" android:pathData="M0,1 C5.5,-3 8,-11 0,-18.5 C-8,-11 -5.5,-3 0,1 Z" />
+    </group>
+    <group android:translateX="54" android:translateY="56" android:rotation="-41">
+        <path android:fillColor="#D9B96A" android:pathData="M0,1 C5.5,-3 8,-11 0,-18.5 C-8,-11 -5.5,-3 0,1 Z" />
+    </group>
+
+    <!-- upper pair -->
+    <group android:translateX="54" android:translateY="45" android:rotation="30">
+        <path android:fillColor="#D9B96A" android:pathData="M0,1 C5,-3 7,-10 0,-16.5 C-7,-10 -5,-3 0,1 Z" />
+    </group>
+    <group android:translateX="54" android:translateY="45" android:rotation="-30">
+        <path android:fillColor="#F2DDA9" android:pathData="M0,1 C5,-3 7,-10 0,-16.5 C-7,-10 -5,-3 0,1 Z" />
+    </group>
+
+    <!-- crown leaf -->
+    <group android:translateX="55.5" android:translateY="37" android:rotation="4">
+        <path android:fillColor="#E7CF96" android:pathData="M0,1 C4.5,-3 6.2,-9 0,-15.5 C-6.2,-9 -4.5,-3 0,1 Z" />
+    </group>
+</vector>
