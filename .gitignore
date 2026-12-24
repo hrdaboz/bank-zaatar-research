@@ -15,3 +15,5 @@ captures/
 *.ab
 .work/
 dist/
+__pycache__/
+*.pyc
