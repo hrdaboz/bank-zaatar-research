@@ -23,7 +23,6 @@ android {
             applicationIdSuffix = ".vulnerable"
             versionNameSuffix = "-vulnerable"
             buildConfigField("String", "SECURITY_MODE", "\"vulnerable\"")
-            manifestPlaceholders["isDebuggable"] = "true"
             manifestPlaceholders["allowBackup"] = "true"
         }
         create("secure") {
@@ -31,7 +30,6 @@ android {
             applicationIdSuffix = ".secure"
             versionNameSuffix = "-secure"
             buildConfigField("String", "SECURITY_MODE", "\"secure\"")
-            manifestPlaceholders["isDebuggable"] = "false"
             manifestPlaceholders["allowBackup"] = "false"
         }
     }
