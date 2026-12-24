@@ -390,9 +390,8 @@ private fun BalanceCard() {
                         Spacer(Modifier.height(4.dp))
                         Text(
                             text = "••••  4821",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = Ivory.copy(alpha = 0.88f),
-                            textDirection = TextDirection.Ltr
+                            style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Ltr),
+                            color = Ivory.copy(alpha = 0.88f)
                         )
                     }
                     ZaatarMark(
@@ -412,9 +411,8 @@ private fun BalanceCard() {
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
                         text = "1,248,500",
-                        style = MaterialTheme.typography.displayMedium.copy(fontSize = 38.sp, lineHeight = 48.sp),
+                        style = MaterialTheme.typography.displayMedium.copy(fontSize = 38.sp, lineHeight = 48.sp, textDirection = TextDirection.Ltr),
                         color = Ivory,
-                        textDirection = TextDirection.Ltr,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.width(8.dp))
@@ -442,9 +440,8 @@ private fun BalanceCard() {
                         Spacer(Modifier.height(2.dp))
                         Text(
                             text = "••••  ••••  ••••  7042",
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, letterSpacing = 0.7.sp),
-                            color = Ivory.copy(alpha = 0.84f),
-                            textDirection = TextDirection.Ltr
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, letterSpacing = 0.7.sp, textDirection = TextDirection.Ltr),
+                            color = Ivory.copy(alpha = 0.84f)
                         )
                     }
                     Column(horizontalAlignment = Alignment.End) {
@@ -456,9 +453,8 @@ private fun BalanceCard() {
                         Spacer(Modifier.height(2.dp))
                         Text(
                             text = "09/29",
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, letterSpacing = 0.7.sp),
-                            color = Ivory.copy(alpha = 0.84f),
-                            textDirection = TextDirection.Ltr
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, letterSpacing = 0.7.sp, textDirection = TextDirection.Ltr),
+                            color = Ivory.copy(alpha = 0.84f)
                         )
                     }
                 }
